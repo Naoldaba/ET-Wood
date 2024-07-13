@@ -1,0 +1,434 @@
+body{
+    margin:0;
+    padding:0;
+    background-color: black;
+    overflow-x: hidden;
+}
+:root{
+    --web-color:#55dd33
+}
+h1{
+    color: var(--web-color);
+    font-family: helvetica, sans-serif;
+}
+h5{
+    color: white;
+}
+p{
+    color: white;
+}
+
+.sec-1{
+    background-image: url(/img/background.avif);
+    background-position: center;
+    opacity: 0.3;
+    height: 100vh;
+    overflow: hidden;
+}
+nav{
+    position: absolute;
+    width: 100%;
+    top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    & h1{
+        color: var(--web-color);
+        font-size: 2.5rem;
+    }
+    & button{
+        width: 80px;
+        height: 30px;
+        margin-top: 50px;
+        font-weight: bold;
+        background-color: var(--web-color);
+        border-radius: 5px;
+        border:none;
+    }
+}
+#pro-box{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    text-align: center;
+}
+#promotion{
+    font-size: 2.5rem;
+}
+.featured{
+    margin-top: 80px;
+    & h1{
+        padding-left: 20px;
+        width: 100%;
+    }
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    & div{
+        width: 19%;
+        aspect-ratio: 1/1.5;
+        & img{
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+        }
+        & h5{
+            margin:5px 5px;
+        }
+        & button{
+            background-color: var(--web-color);
+            border: none;
+            border-radius: 5px;
+            margin: 0 5px;
+        }
+    }
+    
+}
+
+.sec-2{
+    display: flex;
+    flex-wrap: wrap;
+    padding-right: 25px;
+    margin-top: 40px;
+    & .flexing-1{
+        padding:0 20px 0 20px;
+        width: 70%;
+        & .trending{          
+            display: grid;
+            grid-template-columns: repeat(5,18%);
+            grid-template-rows: repeat(4,27%);
+            column-gap: 20px;
+            & div{
+                width: 100%;
+                aspect-ratio: 1/1.5;
+                & img{
+                    width: 100%;
+                    height: 100%;
+                    border-radius: 10px;
+                }
+                & h5{
+                    margin:5px 5px;
+                }
+                & button{
+                    background-color: var(--web-color);
+                    border: none;
+                    border-radius: 5px;
+                    margin: 0 5px 7px 5px;
+                }
+
+            }
+        }
+        & .latesttvshows{
+            display:grid;
+            grid-template-columns: repeat(5, 18%);
+            grid-auto-rows: auto;
+            column-gap: 20px;
+            & div{
+                width: 100%;
+                aspect-ratio: 1/1.5;
+                & img{
+                    width: 100%;
+                    height: 100%;
+                    border-radius: 10px;
+                }
+            }
+            & h5{
+                margin:5px 5px;
+            }
+            & button{
+                background-color: var(--web-color);
+                border: none;
+                border-radius: 5px;
+                margin: 7px 5px;
+            }
+        }
+    }
+
+    & .flexing-2{
+        width: 23%;
+        position:relative;
+        margin-left: 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        & .fle{
+            display: flex;
+            width: 100%;
+            aspect-ratio: 1/0.2;
+            
+            & img{
+                width: 30%;
+                height: 100%;
+                border-radius: 10px;
+            }
+            & div{
+                & h5{
+                    margin: 10px 10px;
+                }
+            }
+        }
+    }
+}
+#tvshows{
+    margin-top: 130px;
+}
+.unique{
+    color:#f2490c;
+}
+.last{
+    background-color: #b9b9b9;
+    
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    & #first{
+        padding: 10px;
+        width: 30%;
+        color: black;
+    }
+    & #second{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: 1px solid white;
+        width: 30%;
+        padding: 10px;
+        color: black;
+    }
+}
+.social-media{
+    color: white;
+    color: black;
+    & i{
+        margin:0 10px;
+    }
+    & h1{
+        color: black;
+    }
+}
+#copyright{
+    text-align: center;
+    width: 100%;
+    color: black;
+}
+@media  screen and (max-width: 1040px){
+    .sec-2{
+        & .flexing-1{
+            width: 100%;
+        }
+        & .flexing-2{
+            display: none;
+        }
+    }
+}
+
+
+@media screen and (max-width: 600px){
+    .sec-2{
+        .flexing-1{
+            width: 100%;
+            & .trending{
+                display: grid;
+                grid-template-columns: repeat(2, 50%);
+                grid-template-rows: repeat(10,10%);
+            }
+            & .latesttvshows{
+                display: grid;
+                grid-template-columns: repeat(2,50%);
+                grid-template-rows: repeat(5,1fr);
+            }
+        }
+        
+
+        
+    }
+}
+
+/* ---------- Added in Phase 0: search, auth modal, dynamic grid ---------- */
+nav #search{
+    margin-top: 48px;
+    height: 32px;
+    width: 280px;
+    max-width: 40vw;
+    padding: 0 12px;
+    border-radius: 16px;
+    border: 1px solid var(--web-color);
+    background-color: #111;
+    color: white;
+    outline: none;
+}
+nav #search::placeholder{ color: #999; }
+
+/* The featured section already lays out its own flex children; .card-grid
+   keeps that behaviour when the cards are injected by JS. */
+.featured .card-grid{
+    display: contents;
+}
+
+.modal{
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+.modal.hidden{ display: none; }
+.modal-box{
+    position: relative;
+    background: #141414;
+    border: 1px solid var(--web-color);
+    border-radius: 10px;
+    padding: 30px;
+    width: 320px;
+    max-width: 90vw;
+}
+.modal-box h2{ color: var(--web-color); margin-top: 0; }
+.modal-box form{ display: flex; flex-direction: column; gap: 12px; }
+.modal-box input{
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 6px;
+    border: 1px solid #333;
+    background: #000;
+    color: white;
+}
+.modal-box #auth-submit{
+    height: 40px;
+    font-weight: bold;
+    background: var(--web-color);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.modal-close{
+    position: absolute;
+    top: 10px;
+    right: 16px;
+    color: #aaa;
+    font-size: 1.6rem;
+    cursor: pointer;
+}
+.auth-error{ color: #f2490c; min-height: 1em; margin: 0; font-size: 0.9rem; }
+.auth-switch{ color: #aaa; font-size: 0.9rem; margin-bottom: 0; }
+.auth-switch a{ color: var(--web-color); }
+
+nav button{ cursor: pointer; }
+.featured div button, .trending div button, .latesttvshows button{ cursor: pointer; }
+
+@media screen and (max-width: 600px){
+    nav #search{ order: 3; width: 90%; max-width: none; margin-top: 10px; }
+}
+
+/* ---------- Phase 1–3: filters, rows, detail, reviews, admin ---------- */
+.filters{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    padding: 10px 20px;
+    margin-top: 10px;
+}
+.tabs{ display: flex; gap: 8px; }
+.tab{
+    background: transparent;
+    color: white;
+    border: 1px solid #333;
+    border-radius: 16px;
+    padding: 6px 16px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.tab.active{ background: var(--web-color); color: black; border-color: var(--web-color); }
+#genre-filter{
+    background: #111;
+    color: white;
+    border: 1px solid #333;
+    border-radius: 6px;
+    padding: 6px 10px;
+}
+
+.movie-card{ cursor: pointer; transition: transform 0.15s; }
+.movie-card:hover{ transform: scale(1.04); }
+
+/* Horizontal scrolling rows (Continue Watching, My List) */
+.row{ padding: 0 20px; }
+.row h1{ padding-left: 0; }
+.hrow{
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding-bottom: 12px;
+}
+.hrow .movie-card{ flex: 0 0 160px; }
+.hrow .movie-card img{ width: 100%; aspect-ratio: 1/1.5; object-fit: cover; border-radius: 10px; }
+.hrow .movie-card h5{ margin: 5px 2px; }
+.hrow .movie-card button{
+    background: var(--web-color); border: none; border-radius: 5px; margin: 0 2px;
+}
+
+#results-view{ padding: 0 20px 40px; }
+#results-view .trending{
+    display: grid;
+    grid-template-columns: repeat(5, 18%);
+    column-gap: 20px;
+    row-gap: 10px;
+}
+#results-view .movie-card img{ width: 100%; aspect-ratio: 1/1.5; object-fit: cover; border-radius: 10px; }
+#results-view .movie-card button{ background: var(--web-color); border: none; border-radius: 5px; margin: 0 5px 7px; }
+.empty, .muted{ color: #999; }
+.loading{ color: #ccc; }
+
+/* Detail modal */
+.detail-box{ width: 760px; max-width: 94vw; max-height: 90vh; overflow-y: auto; }
+.detail-head{ display: flex; gap: 20px; flex-wrap: wrap; }
+.detail-poster{ width: 200px; border-radius: 10px; flex: 0 0 auto; }
+.detail-meta{ flex: 1; min-width: 240px; }
+.detail-meta h2{ color: var(--web-color); margin: 0 0 6px; }
+.detail-sub{ color: #aaa; margin: 0 0 10px; }
+.detail-synopsis{ line-height: 1.5; }
+.chip{
+    display: inline-block;
+    background: #222;
+    color: #ddd;
+    border-radius: 12px;
+    padding: 2px 10px;
+    margin: 2px 4px 2px 0;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+.detail-actions{ display: flex; gap: 10px; margin-top: 14px; }
+.detail-actions button{
+    padding: 8px 16px; border-radius: 6px; border: 1px solid var(--web-color);
+    background: transparent; color: white; cursor: pointer; font-weight: bold;
+}
+.detail-actions .primary{ background: var(--web-color); color: black; }
+.trailer{ margin-top: 20px; aspect-ratio: 16/9; }
+.trailer iframe{ width: 100%; height: 100%; border-radius: 10px; }
+
+.reviews{ margin-top: 24px; }
+.reviews h3{ color: var(--web-color); }
+.review{ border-top: 1px solid #222; padding: 10px 0; }
+.review p{ margin: 4px 0 0; }
+.review-form{ display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
+.review-form select, .review-form input{
+    background: #000; color: white; border: 1px solid #333; border-radius: 6px; height: 36px; padding: 0 10px;
+}
+.review-form input{ flex: 1; min-width: 160px; }
+.review-form button{
+    background: var(--web-color); border: none; border-radius: 6px; height: 36px; padding: 0 16px; cursor: pointer; font-weight: bold;
+}
+
+nav #admin-link{
+    color: var(--web-color); align-self: center; margin-top: 50px; font-weight: bold; text-decoration: none;
+}
+
+@media screen and (max-width: 1040px){
+    #results-view .trending{ grid-template-columns: repeat(3, 1fr); }
+}
+@media screen and (max-width: 600px){
+    #results-view .trending{ grid-template-columns: repeat(2, 1fr); }
+    .detail-head{ flex-direction: column; align-items: center; text-align: center; }
+}

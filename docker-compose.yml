@@ -1,0 +1,44 @@
+services:
+  etwood:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      - JWT_SECRET=${JWT_SECRET:-change-me-in-production}
+      # Default: SQLite on a persisted volume.
+      # To use Postgres instead, set DB_ENGINE=postgres and the PG* vars below,
+      # and start with:  docker compose --profile postgres up --build
+      - DB_ENGINE=${DB_ENGINE:-sqlite}
+      - DB_PATH=/data/etwood.db
+      - PGHOST=${PGHOST:-db}
+      - PGPORT=5432
+      - PGUSER=${PGUSER:-postgres}
+      - PGPASSWORD=${PGPASSWORD:-postgres}
+      - PGDATABASE=${PGDATABASE:-etwood}
+    volumes:
+      - etwood-data:/data
+      - etwood-uploads:/app/frontend/uploads
+
+  # Only started with the "postgres" profile.
+  db:
+    image: postgres:16-alpine
+    profiles: [postgres]
+    environment:
+      - POSTGRES_PASSWORD=${PGPASSWORD:-postgres}
+      - POSTGRES_DB=${PGDATABASE:-etwood}
+    volumes:
+      - etwood-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  etwood-data:
+  etwood-uploads:
+  etwood-pgdata:

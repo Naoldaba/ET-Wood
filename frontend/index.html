@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>ETwood — Free Ethiopian Movies & TV Shows</title>
+        <link rel="stylesheet" href="/css/style.css">
+        <link rel="icon" href="/img/background.avif">
+        <link rel="stylesheet" href="/vendor/fontawesome-free-6.4.2-web/css/all.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <section class="sec-1"></section>
+        <nav>
+            <h1>ETwood</h1>
+            <input id="search" type="search" placeholder="Search movies & shows…" autocomplete="off">
+            <a id="admin-link" href="/admin.html" style="display:none">Admin</a>
+            <button id="auth-btn">Sign In</button>
+        </nav>
+        <div id="pro-box">
+            <p id="promotion">Free Ethiopian movies, TV shows, and more</p>
+            <p id="moto">Watch anytime; Watch anywhere.</p>
+        </div>
+
+        <!-- Filter bar -->
+        <section class="filters">
+            <div class="tabs" id="type-tabs">
+                <button class="tab active" data-type="">All</button>
+                <button class="tab" data-type="movie">Movies</button>
+                <button class="tab" data-type="tv">TV Shows</button>
+            </div>
+            <select id="genre-filter"><option value="">All genres</option></select>
+        </section>
+
+        <!-- Default (browse) view -->
+        <div id="browse-view">
+            <section class="row" id="continue-section" style="display:none">
+                <h1>Continue Watching</h1>
+                <div class="hrow" id="continue-grid"></div>
+            </section>
+            <section class="row" id="mylist-section" style="display:none">
+                <h1>My List</h1>
+                <div class="hrow" id="mylist-grid"></div>
+            </section>
+
+            <section class="featured">
+                <h1>Featured Movies</h1>
+                <div id="featured-grid" class="card-grid"></div>
+            </section>
+            <section class="sec-2">
+                <div class="flexing-1">
+                    <h1 id="trend">Trending Movies</h1>
+                    <div class="trending" id="trending-grid"></div>
+                    <h1 id="tvshows">Latest TV Shows</h1>
+                    <div class="latesttvshows" id="tvshows-grid"></div>
+                </div>
+                <div class="flexing-2">
+                    <h1>Top IMDB rating</h1>
+                    <div id="imdb-list"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Filtered / search results view -->
+        <section id="results-view" style="display:none">
+            <h1 id="results-title">Results</h1>
+            <div class="trending" id="results-grid"></div>
+            <p id="results-empty" class="empty" style="display:none">No titles found.</p>
+        </section>
+
+        <section class="last">
+            <p id="first">ETwood.net is a Free Movies streaming site with no ads. We let
+                you watch movies online without having to register or paying,
+                with over 2000 ethiopian movies and TV-Series You can also
+                Download full movies from ETwood and watch it later if you
+                want.
+            </p>
+            <p id="second">ETwood.net does not store any files on our server,
+                we are only linked to the media which is hosted on 3rd party
+                servers.
+            </p>
+            <div class="social-media">
+                <h1>SOCIAL MEDIA</h1>
+                <i id='face' class="fa-brands fa-facebook-f fa-beat-fade"></i>
+                <i id="twit" class="fa-brands fa-x-twitter fa-beat-fade"></i>
+                <i id="you" class="fa-brands fa-youtube fa-beat-fade"></i>
+                <i id="linked" class="fa-brands fa-linkedin fa-beat-fade"></i>
+            </div>
+            <p id="copyright">©ETwood.net</p>
+        </section>
+
+        <!-- Auth modal -->
+        <div id="auth-modal" class="modal hidden">
+            <div class="modal-box">
+                <span class="modal-close" data-close="auth-modal">&times;</span>
+                <h2 id="auth-title">Sign In</h2>
+                <form id="auth-form">
+                    <input id="auth-name" type="text" placeholder="Name" style="display:none">
+                    <input id="auth-email" type="email" placeholder="Email" required>
+                    <input id="auth-password" type="password" placeholder="Password" required>
+                    <p id="auth-error" class="auth-error"></p>
+                    <button type="submit" id="auth-submit">Sign In</button>
+                </form>
+                <p class="auth-switch">
+                    <span id="auth-switch-text">New to ETwood?</span>
+                    <a href="#" id="auth-switch-link">Create an account</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Detail modal -->
+        <div id="detail-modal" class="modal hidden">
+            <div class="modal-box detail-box">
+                <span class="modal-close" data-close="detail-modal">&times;</span>
+                <div id="detail-content"></div>
+            </div>
+        </div>
+
+        <script src="/js/app.js"></script>
+    </body>
+</html>

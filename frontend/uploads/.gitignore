@@ -1,0 +1,3 @@
+# Ignore runtime-uploaded posters, keep the folder
+*
+!.gitignore

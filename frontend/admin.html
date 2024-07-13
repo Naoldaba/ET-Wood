@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>ETwood — Admin</title>
+        <link rel="stylesheet" href="/css/style.css">
+        <link rel="stylesheet" href="/css/admin.css">
+        <link rel="icon" href="/img/background.avif">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body class="admin">
+        <nav>
+            <h1>ETwood Admin</h1>
+            <a href="/" class="back-link">← Back to site</a>
+        </nav>
+
+        <div id="gate" class="gate">
+            <p>You must be signed in as an admin to manage the catalog.</p>
+            <a href="/" class="btn">Go to the site to sign in</a>
+        </div>
+
+        <main id="panel" style="display:none">
+            <section class="admin-form-wrap">
+                <h2 id="form-title">Add a title</h2>
+                <form id="movie-form" class="admin-form">
+                    <input type="hidden" id="movie-id">
+                    <label>Title (English/transliteration) *<input id="f-title" required></label>
+                    <label>Title (Amharic)<input id="f-title_am"></label>
+                    <label>Type
+                        <select id="f-type"><option value="movie">Movie</option><option value="tv">TV Show</option></select>
+                    </label>
+                    <label>Year<input id="f-year" type="number" min="1900" max="2100"></label>
+                    <label>IMDB rating<input id="f-imdb" type="number" step="0.1" min="0" max="10"></label>
+                    <label>Quality<input id="f-quality" placeholder="HD"></label>
+                    <label>Genres (comma-separated)<input id="f-genres" placeholder="Drama, Romance"></label>
+                    <label>Cast (comma-separated)<input id="f-cast"></label>
+                    <label>Trailer (YouTube URL or ID)<input id="f-trailer"></label>
+                    <label class="full">Synopsis<textarea id="f-synopsis" rows="3"></textarea></label>
+                    <label class="full">Poster
+                        <span class="poster-row">
+                            <input id="f-poster" placeholder="/img/example.jpg or /uploads/..." required>
+                            <input id="f-poster-file" type="file" accept="image/*">
+                        </span>
+                    </label>
+                    <label class="inline"><input id="f-featured" type="checkbox"> Featured</label>
+                    <label class="inline"><input id="f-trending" type="checkbox"> Trending</label>
+                    <div class="form-actions full">
+                        <button type="submit" id="save-btn">Save</button>
+                        <button type="button" id="reset-btn" class="secondary">Clear</button>
+                        <span id="form-msg"></span>
+                    </div>
+                </form>
+            </section>
+
+            <section>
+                <h2>Catalog (<span id="count">0</span>)</h2>
+                <table class="admin-table">
+                    <thead><tr><th>ID</th><th>Poster</th><th>Title</th><th>Type</th><th>Genres</th><th>IMDB</th><th></th></tr></thead>
+                    <tbody id="rows"></tbody>
+                </table>
+            </section>
+        </main>
+
+        <script src="/js/admin.js"></script>
+    </body>
+</html>
